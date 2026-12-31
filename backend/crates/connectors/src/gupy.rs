@@ -32,10 +32,10 @@ struct GupyJob {
     job_url: String,
 }
 
-/// Fetches public Gupy portal jobs via either a direct `portal.api.gupy.io` query URL
+/// Fetches public Gupy portal jobs via either a direct `employability-portal.gupy.io` query URL
 /// or a regional company's `*.gupy.io` board URL.
 pub async fn fetch(client: &Client, spec: &SourceSpec) -> Result<Vec<RawJob>, ConnectorError> {
-    let body = if spec.url.contains("portal.api.gupy.io") {
+    let body = if spec.url.contains("employability-portal.gupy.io") {
         client
             .get(&spec.url)
             .send()
@@ -47,7 +47,7 @@ pub async fn fetch(client: &Client, spec: &SourceSpec) -> Result<Vec<RawJob>, Co
         let Some(subdomain) = extract_gupy_subdomain(&spec.url) else {
             return Ok(Vec::new());
         };
-        let endpoint = "https://portal.api.gupy.io/api/v1/jobs";
+        let endpoint = "https://employability-portal.gupy.io/api/v1/jobs";
         client
             .get(endpoint)
             .query(&[
