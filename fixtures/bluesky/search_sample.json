@@ -1,0 +1,15 @@
+{
+  "posts": [
+    {
+      "uri": "at://did:plc:abc123/app.bsky.feed.post/3ktest001",
+      "author": {
+        "handle": "vagasdev.bsky.social",
+        "displayName": "Vagas Dev BR"
+      },
+      "record": {
+        "text": "Vaga de estágio remoto Brasil em DevOps / SRE! Docker, Linux, Grafana e Python. Inscreva-se em https://boards.greenhouse.io/cloudbr/jobs/7788?utm_source=bsky",
+        "createdAt": "2026-12-31T12:15:00Z"
+      }
+    }
+  ]
+}

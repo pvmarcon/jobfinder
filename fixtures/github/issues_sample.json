@@ -1,0 +1,26 @@
+[
+  {
+    "id": 99001,
+    "number": 8412,
+    "title": "[Remoto] Estágio Backend Python/FastAPI na Acme Tech",
+    "html_url": "https://github.com/backend-br/vagas/issues/8412?utm_source=feed",
+    "body": "Buscamos pessoa estagiária em desenvolvimento backend.\nStack: Python, FastAPI, PostgreSQL, Docker e Git.\nCurso: ADS ou Ciência da Computação (formatura a partir de 2027).",
+    "created_at": "2026-12-31T10:00:00Z",
+    "labels": [
+      { "name": "Remoto" },
+      { "name": "Estágio" },
+      { "name": "Python" }
+    ]
+  },
+  {
+    "id": 99002,
+    "number": 8413,
+    "title": "[SP] Desenvolvedor Java Sênior na BigCorp",
+    "html_url": "https://github.com/backend-br/vagas/issues/8413",
+    "body": "Vaga para desenvolvedor sênior com 8 anos de experiência.",
+    "created_at": "2026-12-31T09:00:00Z",
+    "labels": [
+      { "name": "Sênior" }
+    ]
+  }
+]
