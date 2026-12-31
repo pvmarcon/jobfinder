@@ -2,9 +2,12 @@ pub mod aggregator;
 pub mod asserti;
 pub mod bluesky;
 pub mod github;
+pub mod github_search;
 pub mod greenhouse;
 pub mod gupy;
+pub mod inhire;
 pub mod lever;
+pub mod remotive;
 pub mod workable;
 
 use domain::RawJob;
@@ -78,11 +81,14 @@ pub async fn fetch_source(
 ) -> Result<Vec<RawJob>, ConnectorError> {
     match spec.category.as_str() {
         "github_issues" => github::fetch(client, spec, opts.github_token.as_deref()).await,
+        "github_search" => github_search::fetch(client, spec, opts.github_token.as_deref()).await,
         "asserti" => asserti::fetch(client, spec).await,
         "social" => bluesky::fetch(client, spec).await,
         "ats_greenhouse" => greenhouse::fetch(client, spec).await,
+        "ats_inhire" => inhire::fetch(client, spec).await,
         "ats_lever" => lever::fetch(client, spec).await,
         "ats_workable" => workable::fetch(client, spec).await,
+        "remotive_api" => remotive::fetch(client, spec).await,
         "aggregator" => aggregator::fetch(client, spec).await,
         "regional_company" if spec.url.contains(".gupy.io") => gupy::fetch(client, spec).await,
         "ats_gupy" => gupy::fetch(client, spec).await,
@@ -121,6 +127,19 @@ mod tests {
                 .sources
                 .iter()
                 .any(|s| s.category == "ats_workable")
+        );
+        assert!(registry.sources.iter().any(|s| s.category == "ats_inhire"));
+        assert!(
+            registry
+                .sources
+                .iter()
+                .any(|s| s.category == "github_search")
+        );
+        assert!(
+            registry
+                .sources
+                .iter()
+                .any(|s| s.category == "remotive_api")
         );
     }
 }

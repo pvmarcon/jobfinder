@@ -203,13 +203,18 @@ fn detect_location(
     let is_remote = loc_lower.contains("remoto")
         || loc_lower.contains("remote")
         || loc_lower.contains("home office")
+        || loc_lower.contains("worldwide")
+        || loc_lower.contains("anywhere")
+        || loc_lower.contains("latam")
+        || loc_lower.contains("latin america")
         || full_lower.contains("100% remoto")
         || full_lower.contains("vaga remota")
         || full_lower.contains("trabalho remoto")
         || full_lower.contains("estágio remoto")
         || full_lower.contains("estagio remoto")
         || full_lower.contains("remoto brasil")
-        || full_lower.contains("remoto (brasil)");
+        || full_lower.contains("remoto (brasil)")
+        || (loc_lower.contains("brazil") && full_lower.contains("remote"));
 
     let is_hybrid = loc_lower.contains("híbrido")
         || loc_lower.contains("hibrido")
@@ -475,5 +480,23 @@ mod tests {
             evaluate_job(&nursing, &cfg, Utc::now()),
             MatchDecision::Rejected { reason } if reason == "not_it_domain"
         ));
+    }
+
+    #[test]
+    fn accepts_latam_and_worldwide_remote_internships() {
+        let cfg = load_contract();
+        let job = sample_job(
+            "Software Engineering Intern",
+            "Worldwide / LATAM",
+            "Remote internship working with Python, TypeScript, React, Docker and PostgreSQL.",
+        );
+        match evaluate_job(&job, &cfg, Utc::now()) {
+            MatchDecision::Accepted(eval) => {
+                assert_eq!(eval.location_scope, LocationScope::RemoteBr);
+                assert_eq!(eval.work_mode, WorkMode::Remote);
+                assert_eq!(eval.match_level, MatchLevel::Alto);
+            }
+            MatchDecision::Rejected { reason } => panic!("expected accepted, got {reason}"),
+        }
     }
 }

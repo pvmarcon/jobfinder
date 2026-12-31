@@ -1,0 +1,30 @@
+{
+  "total_count": 2,
+  "incomplete_results": false,
+  "items": [
+    {
+      "id": 120045,
+      "number": 312,
+      "title": "[Remoto] Estágio Desenvolvimento Full Stack na TechNova",
+      "html_url": "https://github.com/org-br/vagas/issues/312?utm_source=github_search",
+      "body": "Vaga de estágio remoto para estudantes de ADS ou Ciência da Computação (formatura >= 2027). Stack: TypeScript, Node.js, PostgreSQL.",
+      "created_at": "2026-12-30T14:20:00Z",
+      "labels": [
+        { "name": "Remoto" },
+        { "name": "Estágio" }
+      ]
+    },
+    {
+      "id": 120046,
+      "number": 313,
+      "title": "PR de atualização do README",
+      "html_url": "https://github.com/org-br/vagas/pull/313",
+      "body": "Atualização de documentação.",
+      "created_at": "2026-12-30T15:00:00Z",
+      "labels": [],
+      "pull_request": {
+        "url": "https://api.github.com/repos/org-br/vagas/pulls/313"
+      }
+    }
+  ]
+}

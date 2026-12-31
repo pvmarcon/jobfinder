@@ -52,7 +52,7 @@ name = "Remotar"
 category = "aggregator"
 url = "https://remotar.com.br/jobs"
 public_url = "https://remotar.com.br"
-enabled = true
+enabled = false
 poll_interval_minutes = 240
 
 [[sources]]
@@ -61,7 +61,7 @@ name = "Guia de TI"
 category = "aggregator"
 url = "https://guiadeti.com.br/vagas/"
 public_url = "https://guiadeti.com.br/vagas/"
-enabled = true
+enabled = false
 poll_interval_minutes = 240
 
 [[sources]]
@@ -79,7 +79,7 @@ name = "Bluesky (estágio TI)"
 category = "social"
 url = "https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts"
 public_url = "https://bsky.app/search?q=estagio+ti"
-enabled = true
+enabled = false
 poll_interval_minutes = 240
 queries = [
   "vaga estagio ti remoto",
@@ -96,7 +96,7 @@ category = "regional_company"
 url = "https://lwsa.gupy.io"
 public_url = "https://lwsa.gupy.io"
 region_hint = "Marília-SP"
-enabled = true
+enabled = false
 poll_interval_minutes = 360
 
 [[sources]]
@@ -106,7 +106,7 @@ category = "regional_company"
 url = "https://dsin.gupy.io"
 public_url = "https://dsin.gupy.io"
 region_hint = "Marília-SP"
-enabled = true
+enabled = false
 poll_interval_minutes = 360
 
 [[sources]]
@@ -126,7 +126,7 @@ category = "regional_company"
 url = "https://persys.com.br"
 public_url = "https://persys.com.br"
 region_hint = "Marília-SP"
-enabled = true
+enabled = false
 poll_interval_minutes = 360
 
 [[sources]]
@@ -136,7 +136,7 @@ category = "regional_company"
 url = "https://jacto.gupy.io"
 public_url = "https://jacto.gupy.io"
 region_hint = "Pompeia-SP"
-enabled = true
+enabled = false
 poll_interval_minutes = 360
 
 [[sources]]
@@ -146,7 +146,7 @@ category = "regional_company"
 url = "https://marilan.gupy.io"
 public_url = "https://marilan.gupy.io"
 region_hint = "Marília-SP"
-enabled = true
+enabled = false
 poll_interval_minutes = 360
 
 [[sources]]
@@ -156,7 +156,7 @@ category = "regional_company"
 url = "https://paschoalotto.gupy.io"
 public_url = "https://paschoalotto.gupy.io"
 region_hint = "Bauru-SP"
-enabled = true
+enabled = false
 poll_interval_minutes = 360
 
 [[sources]]
@@ -177,7 +177,7 @@ name = "Gupy (Estágio TI)"
 category = "ats_gupy"
 url = "https://employability-portal.gupy.io/api/v1/jobs?jobName=estagio%20ti&offset=0&limit=100"
 public_url = "https://portal.gupy.io/job-search/term=estagio%20ti"
-enabled = true
+enabled = false
 poll_interval_minutes = 180
 
 [[sources]]
@@ -186,7 +186,7 @@ name = "Gupy (Estágio Desenvolvimento)"
 category = "ats_gupy"
 url = "https://employability-portal.gupy.io/api/v1/jobs?jobName=estagio%20desenvolvimento&offset=0&limit=100"
 public_url = "https://portal.gupy.io/job-search/term=estagio%20desenvolvimento"
-enabled = true
+enabled = false
 poll_interval_minutes = 180
 
 [[sources]]
@@ -195,7 +195,7 @@ name = "Gupy (Estágio Dados / IA)"
 category = "ats_gupy"
 url = "https://employability-portal.gupy.io/api/v1/jobs?jobName=estagio%20dados&offset=0&limit=100"
 public_url = "https://portal.gupy.io/job-search/term=estagio%20dados"
-enabled = true
+enabled = false
 poll_interval_minutes = 180
 
 [[sources]]
@@ -204,10 +204,134 @@ name = "Gupy (Estágio Suporte / Infra)"
 category = "ats_gupy"
 url = "https://employability-portal.gupy.io/api/v1/jobs?jobName=estagio%20suporte&offset=0&limit=100"
 public_url = "https://portal.gupy.io/job-search/term=estagio%20suporte"
-enabled = true
+enabled = false
 poll_interval_minutes = 180
 
-# --- Public ATS Boards (Greenhouse / Lever / Workable) ---
+# --- Open-API Search & Remote Discovery ---
+
+[[sources]]
+slug = "github-search-estagio-br"
+name = "GitHub Search (Estágio BR)"
+category = "github_search"
+url = "https://api.github.com/search/issues"
+public_url = "https://github.com/search?q=estagio+remoto+is%3Aissue+is%3Aopen&type=issues"
+enabled = true
+poll_interval_minutes = 180
+queries = [
+  "estagio remoto is:issue is:open",
+  "estagio desenvolvedor is:issue is:open",
+  "estagio ti brasil is:issue is:open",
+]
+
+[[sources]]
+slug = "remotive-intern-dev"
+name = "Remotive (Intern)"
+category = "remotive_api"
+url = "https://remotive.com/api/remote-jobs?search=intern"
+public_url = "https://remotive.com/remote-jobs"
+enabled = true
+poll_interval_minutes = 360
+
+# --- Public ATS Boards (Greenhouse / Lever / InHire / Workable) ---
+
+[[sources]]
+slug = "greenhouse-nubank"
+name = "Nubank (Greenhouse)"
+category = "ats_greenhouse"
+url = "https://boards.greenhouse.io/nubank"
+public_url = "https://boards.greenhouse.io/nubank"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "greenhouse-vtex"
+name = "VTEX (Greenhouse)"
+category = "ats_greenhouse"
+url = "https://boards.greenhouse.io/vtex"
+public_url = "https://boards.greenhouse.io/vtex"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "greenhouse-quintoandar"
+name = "QuintoAndar (Greenhouse)"
+category = "ats_greenhouse"
+url = "https://boards.greenhouse.io/quintoandar"
+public_url = "https://boards.greenhouse.io/quintoandar"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "greenhouse-wellhub"
+name = "Wellhub (Greenhouse)"
+category = "ats_greenhouse"
+url = "https://boards.greenhouse.io/wellhub"
+public_url = "https://boards.greenhouse.io/wellhub"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "greenhouse-cloudwalk"
+name = "CloudWalk (Greenhouse)"
+category = "ats_greenhouse"
+url = "https://boards.greenhouse.io/cloudwalk"
+public_url = "https://boards.greenhouse.io/cloudwalk"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "greenhouse-brex"
+name = "Brex (Greenhouse)"
+category = "ats_greenhouse"
+url = "https://boards.greenhouse.io/brex"
+public_url = "https://boards.greenhouse.io/brex"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "greenhouse-creditas"
+name = "Creditas (Greenhouse)"
+category = "ats_greenhouse"
+url = "https://boards.greenhouse.io/creditas"
+public_url = "https://boards.greenhouse.io/creditas"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "lever-stone"
+name = "Stone (Lever)"
+category = "ats_lever"
+url = "https://jobs.lever.co/stone"
+public_url = "https://jobs.lever.co/stone"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "lever-rdstation"
+name = "RD Station (Lever)"
+category = "ats_lever"
+url = "https://jobs.lever.co/rdstation"
+public_url = "https://jobs.lever.co/rdstation"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "inhire-olist"
+name = "Olist (InHire)"
+category = "ats_inhire"
+url = "https://olist.inhire.app"
+public_url = "https://olist.inhire.app"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "inhire-celcoin"
+name = "Celcoin (InHire)"
+category = "ats_inhire"
+url = "https://celcoin.inhire.app"
+public_url = "https://celcoin.inhire.app"
+enabled = true
+poll_interval_minutes = 360
 
 [[sources]]
 slug = "ats-greenhouse-sample"

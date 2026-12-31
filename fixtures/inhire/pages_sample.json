@@ -1,0 +1,19 @@
+{
+  "tenantName": "Olist",
+  "jobsPage": [
+    {
+      "jobId": "a1b2c3d4-1111-2222-3333-444455556666",
+      "displayName": "Estágio em Engenharia de Software (Backend)",
+      "workplaceType": "remote",
+      "location": "Brasil",
+      "status": "published"
+    },
+    {
+      "jobId": "f9e8d7c6-9999-8888-7777-666655554444",
+      "displayName": "Pessoa Desenvolvedora Pleno",
+      "workplaceType": "hybrid",
+      "location": "Curitiba, PR",
+      "status": "closed"
+    }
+  ]
+}
