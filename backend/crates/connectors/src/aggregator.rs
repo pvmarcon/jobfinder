@@ -7,13 +7,17 @@ use std::collections::HashSet;
 use url::Url;
 
 #[rustfmt::skip]
-const JOB_KEYWORDS: &[&str] = &[
-    "estagio", "estagiario", "estagiaria", "intern", "internship", "trainee", "aprendiz",
-    "processo seletivo", "desenvolvedor", "desenvolvimento", "programador", "software",
-    "backend", "back-end", "frontend", "front-end", "fullstack", "full-stack", "devops",
-    "infraestrutura", "suporte", "helpdesk", "help desk", "redes", "sistemas", "dados",
-    "informatica", "computacao", "tecnologia", "cloud", "linux", "python", "java",
-    "javascript", "typescript", "react", "node", "rust", "sql",
+const LEVEL_KEYWORDS: &[&str] = &[
+    "estagio", "estagiario", "estagiaria", "intern", "internship", "trainee", "aprendiz", "vaga",
+];
+
+#[rustfmt::skip]
+const IT_KEYWORDS: &[&str] = &[
+    "desenvolvedor", "desenvolvimento", "programador", "software", "backend", "back-end",
+    "frontend", "front-end", "fullstack", "full-stack", "devops", "infraestrutura", "suporte",
+    "helpdesk", "help desk", "redes", "sistemas", "dados", "informatica", "computacao",
+    "tecnologia", "cloud", "linux", "python", "java", "javascript", "typescript", "react",
+    "node", "rust", "sql", "ti", "qa",
 ];
 
 /// Fetches public HTML job boards and non-Gupy regional company career pages.
@@ -64,6 +68,9 @@ pub fn parse_html_board(html_body: &str, spec: &SourceSpec) -> Vec<RawJob> {
         }
 
         let clean_url = canonicalize_url(resolved.as_str());
+        if clean_url.contains("/noticias/") || clean_url.contains("/noticia/") {
+            continue;
+        }
         if clean_url == base_canonical || !seen_urls.insert(clean_url.clone()) {
             continue;
         }
@@ -117,8 +124,17 @@ fn is_job_like_text(text: &str) -> bool {
         return false;
     }
     let norm = normalize_ascii_lower(text);
-    JOB_KEYWORDS.iter().any(|kw| norm.contains(kw))
-        || norm.split_whitespace().any(|w| w == "ti" || w == "qa")
+    let tokens: Vec<&str> = norm
+        .split(|c: char| !c.is_alphanumeric() && c != '-')
+        .filter(|t| !t.is_empty())
+        .collect();
+    let has_level = LEVEL_KEYWORDS
+        .iter()
+        .any(|kw| tokens.contains(kw) || (kw.contains(' ') && norm.contains(kw)));
+    let has_it = IT_KEYWORDS
+        .iter()
+        .any(|kw| tokens.contains(kw) || (kw.contains(' ') && norm.contains(kw)));
+    has_level && has_it
 }
 
 fn normalize_ascii_lower(input: &str) -> String {

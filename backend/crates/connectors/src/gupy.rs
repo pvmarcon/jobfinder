@@ -32,25 +32,35 @@ struct GupyJob {
     job_url: String,
 }
 
-/// Fetches public Gupy portal jobs for regional companies whose `url` points to `*.gupy.io`.
+/// Fetches public Gupy portal jobs via either a direct `portal.api.gupy.io` query URL
+/// or a regional company's `*.gupy.io` board URL.
 pub async fn fetch(client: &Client, spec: &SourceSpec) -> Result<Vec<RawJob>, ConnectorError> {
-    let Some(subdomain) = extract_gupy_subdomain(&spec.url) else {
-        return Ok(Vec::new());
+    let body = if spec.url.contains("portal.api.gupy.io") {
+        client
+            .get(&spec.url)
+            .send()
+            .await?
+            .error_for_status()?
+            .text()
+            .await?
+    } else {
+        let Some(subdomain) = extract_gupy_subdomain(&spec.url) else {
+            return Ok(Vec::new());
+        };
+        let endpoint = "https://portal.api.gupy.io/api/v1/jobs";
+        client
+            .get(endpoint)
+            .query(&[
+                ("careerPageName", subdomain.as_str()),
+                ("jobName", "estagio"),
+                ("limit", "30"),
+            ])
+            .send()
+            .await?
+            .error_for_status()?
+            .text()
+            .await?
     };
-
-    let endpoint = "https://portal.api.gupy.io/api/v1/jobs";
-    let body = client
-        .get(endpoint)
-        .query(&[
-            ("careerPageName", subdomain.as_str()),
-            ("jobName", "estagio"),
-            ("limit", "30"),
-        ])
-        .send()
-        .await?
-        .error_for_status()?
-        .text()
-        .await?;
 
     parse_gupy_jobs(&body, spec)
 }

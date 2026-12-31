@@ -169,6 +169,46 @@ region_hint = "Marília-SP"
 enabled = true
 poll_interval_minutes = 720
 
+# --- Public Gupy Portal API (Remote BR & Marília/Region) ---
+
+[[sources]]
+slug = "gupy-remoto-estagio-ti"
+name = "Gupy (Remoto BR • Estágio TI)"
+category = "ats_gupy"
+url = "https://portal.api.gupy.io/api/v1/jobs?jobName=estagio%20ti&isRemoteWork=true&limit=40"
+public_url = "https://portal.gupy.io/job-search/term=estagio%20ti"
+enabled = true
+poll_interval_minutes = 180
+
+[[sources]]
+slug = "gupy-remoto-estagio-dev"
+name = "Gupy (Remoto BR • Estágio Dev)"
+category = "ats_gupy"
+url = "https://portal.api.gupy.io/api/v1/jobs?jobName=estagio%20desenvolvimento&isRemoteWork=true&limit=40"
+public_url = "https://portal.gupy.io/job-search/term=estagio%20desenvolvimento"
+enabled = true
+poll_interval_minutes = 180
+
+[[sources]]
+slug = "gupy-marilia-estagio"
+name = "Gupy (Marília-SP • Estágio)"
+category = "ats_gupy"
+url = "https://portal.api.gupy.io/api/v1/jobs?jobName=estagio&city=Mar%C3%ADlia&limit=30"
+public_url = "https://portal.gupy.io/job-search/term=estagio"
+region_hint = "Marília-SP"
+enabled = true
+poll_interval_minutes = 180
+
+[[sources]]
+slug = "gupy-bauru-estagio"
+name = "Gupy (Bauru-SP • Estágio)"
+category = "ats_gupy"
+url = "https://portal.api.gupy.io/api/v1/jobs?jobName=estagio&city=Bauru&limit=30"
+public_url = "https://portal.gupy.io/job-search/term=estagio"
+region_hint = "Bauru-SP"
+enabled = true
+poll_interval_minutes = 180
+
 # --- Public ATS Boards (Greenhouse / Lever / Workable) ---
 
 [[sources]]

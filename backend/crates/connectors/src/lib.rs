@@ -85,6 +85,7 @@ pub async fn fetch_source(
         "ats_workable" => workable::fetch(client, spec).await,
         "aggregator" => aggregator::fetch(client, spec).await,
         "regional_company" if spec.url.contains(".gupy.io") => gupy::fetch(client, spec).await,
+        "ats_gupy" => gupy::fetch(client, spec).await,
         "regional_company" => aggregator::fetch(client, spec).await,
         _ => Ok(Vec::new()),
     }

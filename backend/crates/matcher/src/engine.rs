@@ -90,19 +90,26 @@ pub fn evaluate_job(job: &RawJob, cfg: &ProfileConfig, now: DateTime<Utc>) -> Ma
         }
     }
 
+    if matched_skills.is_empty() && !has_it_domain_signal(&full_lower) {
+        return MatchDecision::Rejected {
+            reason: "not_it_domain".into(),
+        };
+    }
+
     let mut reasons: Vec<String> = matched_skills.iter().take(3).cloned().collect();
 
     if location_scope == LocationScope::MariliaRegion {
         score += u16::from(cfg.bonuses.regional_marilia_bonus);
         reasons.push(location_label.clone());
     }
-    if full_lower.contains("ads")
+    if contains_term(&full_lower, "ads")
         || full_lower.contains("análise e desenvolvimento")
-        || full_lower.contains("unimar")
+        || full_lower.contains("analise e desenvolvimento")
+        || contains_term(&full_lower, "unimar")
     {
         score += u16::from(cfg.bonuses.unimar_or_ads_bonus);
     }
-    if full_lower.contains("ai-900") || full_lower.contains("docker") {
+    if contains_term(&full_lower, "ai-900") || contains_term(&full_lower, "docker") {
         score += u16::from(cfg.bonuses.certification_bonus);
     }
 
@@ -254,17 +261,86 @@ fn capitalize_city(city: &str) -> String {
         .join(" ")
 }
 
+fn has_it_domain_signal(text_lower: &str) -> bool {
+    const IT_SIGNALS: &[&str] = &[
+        "ti",
+        "t.i.",
+        "tecnologia da informação",
+        "tecnologia da informacao",
+        "desenvolvimento",
+        "desenvolvedor",
+        "desenvolvedora",
+        "software",
+        "sistemas",
+        "computação",
+        "computacao",
+        "informática",
+        "informatica",
+        "programação",
+        "programacao",
+        "programador",
+        "backend",
+        "back-end",
+        "frontend",
+        "front-end",
+        "fullstack",
+        "full-stack",
+        "mobile",
+        "devops",
+        "sre",
+        "infraestrutura",
+        "suporte técnico",
+        "suporte tecnico",
+        "help desk",
+        "helpdesk",
+        "service desk",
+        "dados",
+        "inteligência artificial",
+        "inteligencia artificial",
+        "qa",
+        "qualidade de software",
+        "segurança da informação",
+        "seguranca da informacao",
+        "redes",
+        "cloud",
+        "ads",
+        "engenharia de software",
+        "ciência da computação",
+        "ciencia da computacao",
+    ];
+    IT_SIGNALS
+        .iter()
+        .any(|signal| contains_term(text_lower, signal))
+}
+
 fn contains_term(haystack: &str, needle: &str) -> bool {
+    let needle = needle.trim();
     if needle.is_empty() {
         return false;
     }
-    if needle.len() <= 3 && needle.chars().all(|c| c.is_ascii_alphanumeric()) {
-        haystack
-            .split(|c: char| !c.is_alphanumeric())
-            .any(|tok| tok == needle)
-    } else {
-        haystack.contains(needle)
+    let bytes = haystack.as_bytes();
+    let nlen = needle.len();
+    let mut start = 0;
+
+    while let Some(rel) = haystack[start..].find(needle) {
+        let pos = start + rel;
+        let end = pos + nlen;
+        let before_ok = pos == 0
+            || !haystack[..pos]
+                .chars()
+                .next_back()
+                .is_some_and(char::is_alphanumeric);
+        let after_ok = end == bytes.len()
+            || !haystack[end..]
+                .chars()
+                .next()
+                .is_some_and(char::is_alphanumeric);
+        if before_ok && after_ok {
+            return true;
+        }
+        start = pos + haystack[pos..].chars().next().map_or(1, char::len_utf8);
     }
+    false
 }
 
 fn pick_area(hits: [u16; 4]) -> ItArea {
@@ -374,6 +450,30 @@ mod tests {
         assert!(matches!(
             evaluate_job(&job, &cfg, Utc::now()),
             MatchDecision::Rejected { reason } if reason == "outside_geographic_scope"
+        ));
+    }
+
+    #[test]
+    fn rejects_marilia_general_news_and_non_it_internships() {
+        let cfg = load_contract();
+        let news = sample_job(
+            "ARRECADAÇÃO DE ALIMENTOS - Fundo Social destaca parceria internacional na Corrida da Virada",
+            "Marília-SP",
+            "O Fundo Social de Marília destacou o apoio interno e internacional no evento.",
+        );
+        assert!(matches!(
+            evaluate_job(&news, &cfg, Utc::now()),
+            MatchDecision::Rejected { .. }
+        ));
+
+        let nursing = sample_job(
+            "Estágio em Enfermagem",
+            "Marília - SP (Presencial)",
+            "Vaga de estágio presencial em clínica médica em Marília-SP para estudantes de enfermagem.",
+        );
+        assert!(matches!(
+            evaluate_job(&nursing, &cfg, Utc::now()),
+            MatchDecision::Rejected { reason } if reason == "not_it_domain"
         ));
     }
 }
