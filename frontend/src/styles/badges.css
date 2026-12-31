@@ -1,0 +1,81 @@
+.company-avatar {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-avatar);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  user-select: none;
+}
+
+.company-avatar-sm {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.fresh-dot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  outline: 2px solid var(--bg-surface);
+  transition: outline-color 140ms ease;
+}
+
+.match-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.match-high,
+.tone-high {
+  color: var(--match-high-fg);
+  background: var(--match-high-bg);
+}
+
+.match-med,
+.tone-med {
+  color: var(--match-med-fg);
+  background: var(--match-med-bg);
+}
+
+.match-low,
+.tone-low {
+  color: var(--match-low-fg);
+  background: var(--match-low-bg);
+}
+
+.fresh-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  color: var(--match-high-fg);
+  flex-shrink: 0;
+}
+
+.state-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  flex-shrink: 0;
+}

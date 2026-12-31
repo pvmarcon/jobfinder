@@ -1,5 +1,6 @@
 import { cleanDirectUrl } from './api';
 import {
+  mobileSheetOpen,
   paletteOpen,
   selectOffset,
   selectedJob,
@@ -24,10 +25,17 @@ export function handleGlobalKeyDown(e: KeyboardEvent): void {
     return;
   }
 
-  if (e.key === 'Escape' && paletteOpen.value) {
-    e.preventDefault();
-    paletteOpen.value = false;
-    return;
+  if (e.key === 'Escape') {
+    if (paletteOpen.value) {
+      e.preventDefault();
+      paletteOpen.value = false;
+      return;
+    }
+    if (mobileSheetOpen.value) {
+      e.preventDefault();
+      mobileSheetOpen.value = false;
+      return;
+    }
   }
 
   if (paletteOpen.value || isTypingTarget(e.target)) return;

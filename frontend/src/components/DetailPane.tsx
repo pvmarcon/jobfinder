@@ -1,64 +1,15 @@
+import { cleanDirectUrl, matchLevelLabel, type JobCard } from '../lib/api';
 import {
-  cleanDirectUrl,
-  matchLevelLabel,
-  type ItArea,
-  type JobCard,
-  type MatchLevel,
-  type WorkMode,
-} from '../lib/api';
+  companyInitials,
+  formatArea,
+  formatRelativePublished,
+  formatWorkMode,
+  scoreToneClass,
+} from '../lib/format';
 import { copyJobCard, setAction } from '../state/jobs';
 
 interface DetailPaneProps {
   job: JobCard | null;
-}
-
-function scoreToneClass(level: MatchLevel): string {
-  switch (level) {
-    case 'ALTO':
-      return 'tone-high';
-    case 'MEDIO':
-      return 'tone-med';
-    case 'BAIXO':
-      return 'tone-low';
-  }
-}
-
-function formatWorkMode(mode: WorkMode): string {
-  switch (mode) {
-    case 'remote':
-      return 'Remoto';
-    case 'hybrid':
-      return 'Híbrido';
-    case 'onsite':
-      return 'Presencial';
-    case 'unknown':
-      return 'A confirmar';
-  }
-}
-
-function formatArea(area: ItArea): string {
-  switch (area) {
-    case 'dev':
-      return 'Desenvolvimento';
-    case 'infra_devops':
-      return 'Infra / DevOps';
-    case 'support':
-      return 'Suporte TI';
-    case 'data_ai':
-      return 'Dados / IA';
-    case 'other_it':
-      return 'TI Geral';
-  }
-}
-
-function formatRelativePublished(iso: string): string {
-  const ts = Date.parse(iso);
-  if (Number.isNaN(ts)) return iso;
-  const diffHours = Math.max(0, Math.floor((Date.now() - ts) / 3_600_000));
-  if (diffHours < 1) return 'agora';
-  if (diffHours < 24) return `há ${diffHours}h`;
-  const diffDays = Math.floor(diffHours / 24);
-  return `há ${diffDays}d`;
 }
 
 export function DetailPane({ job }: DetailPaneProps) {
@@ -100,11 +51,18 @@ export function DetailPane({ job }: DetailPaneProps) {
           {job.is_last_24h && <span class="fresh-tag">24h</span>}
         </div>
 
-        <h2 class="detail-title">{job.title}</h2>
-        <p class="detail-sub">
-          <strong>{job.company}</strong> • {job.location_label} •{' '}
-          <span class="mono">{formatRelativePublished(job.published_at)}</span>
-        </p>
+        <div class="detail-title-row">
+          <div class="company-avatar company-avatar-sm" aria-hidden="true">
+            <span>{companyInitials(job.company)}</span>
+          </div>
+          <div class="detail-title-text">
+            <h2 class="detail-title">{job.title}</h2>
+            <p class="detail-sub">
+              <strong>{job.company}</strong> · {job.location_label} ·{' '}
+              <span class="mono">{formatRelativePublished(job.published_at)}</span>
+            </p>
+          </div>
+        </div>
       </div>
 
       <section class="detail-section">
@@ -177,7 +135,7 @@ export function DetailPane({ job }: DetailPaneProps) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Abrir vaga
+          Abrir vaga ↗
         </a>
         <button
           type="button"

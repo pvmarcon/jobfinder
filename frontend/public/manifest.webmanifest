@@ -4,6 +4,6 @@
   "description": "Radar mobile-first de vagas de estágio em TI (Remoto BR e Marília-SP/região).",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0A0A0C",
-  "theme_color": "#0A0A0C"
+  "background_color": "#000000",
+  "theme_color": "#000000"
 }

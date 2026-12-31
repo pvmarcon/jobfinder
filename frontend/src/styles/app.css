@@ -2,7 +2,7 @@
   max-width: 1320px;
   margin: 0 auto;
   min-height: 100dvh;
-  padding: 0 14px 56px;
+  padding: 0 14px 64px;
 }
 
 .topbar {
@@ -13,8 +13,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 12px 0;
-  background: var(--bg-canvas);
+  padding: 10px 0;
+  background: var(--bg-header-glass);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -27,9 +28,9 @@
 
 .brand h1 {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .topbar-actions {
@@ -45,11 +46,12 @@
 }
 
 .count-pill {
-  padding: 2px 7px;
-  border-radius: 999px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface);
   color: var(--text-secondary);
+  font-size: 11px;
   flex-shrink: 0;
 }
 
@@ -60,7 +62,7 @@
   }
 
   .topbar-actions .pill-btn {
-    padding: 0 10px;
+    padding: 0 11px;
   }
 }
 
@@ -70,24 +72,40 @@
   justify-content: center;
   gap: 6px;
   min-height: var(--touch-min);
-  padding: 0 12px;
-  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 500;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
 }
 
-.pill-btn:hover,
-.pill-btn[aria-pressed='true'],
-.pill-primary {
+.pill-btn:hover {
   border-color: var(--border-strong);
   color: var(--text-primary);
   background: var(--bg-elevated);
+}
+
+.pill-btn[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--btn-solid-bg);
+  color: var(--btn-solid-fg);
+}
+
+.pill-primary {
+  border-color: transparent;
+  background: var(--btn-solid-bg);
+  color: var(--btn-solid-fg);
+  font-weight: 600;
+}
+
+.pill-primary:hover {
+  background: var(--btn-solid-hover);
+  color: var(--btn-solid-fg);
 }
 
 .kbd-inline,
@@ -95,7 +113,7 @@ kbd {
   font-family: var(--font-mono);
   font-size: 11px;
   padding: 1px 5px;
-  border-radius: 4px;
+  border-radius: 5px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-canvas);
   color: var(--text-secondary);
@@ -126,94 +144,40 @@ kbd {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
-  padding-top: 14px;
+  padding-top: 12px;
 }
 
-.feed-col,
+.feed-col {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+}
+
+.feed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 4px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.feed-summary {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feed-count {
+  flex-shrink: 0;
+}
+
 .feed-list,
 .skeleton-list {
   display: grid;
-  gap: 8px;
-  min-width: 0;
-}
-
-.empty-box,
-.error-box {
-  padding: 20px;
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  background: var(--bg-surface);
-}
-
-.error-box {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: 12px;
-}
-
-.empty-box h2 {
-  margin: 0 0 6px;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.channel-list {
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 8px;
-}
-
-.channel-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: var(--touch-min);
-  padding: 0 12px;
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  background: var(--bg-canvas);
-  font-size: 13px;
-}
-
-.channel-link:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-elevated);
-}
-
-.empty-actions {
-  margin-top: 14px;
-}
-
-.skeleton-card {
-  height: 134px;
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  background: var(--bg-surface);
-  animation: pulse 1.4s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.9;
-  }
-}
-
-.toast {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 60;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
-  color: var(--text-primary);
+  min-width: 0;
 }

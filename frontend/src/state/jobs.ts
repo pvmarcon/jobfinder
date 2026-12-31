@@ -25,6 +25,7 @@ export const scopeFilter = signal<ScopeFilter>('all');
 export const levelFilter = signal<LevelFilter>('all');
 export const searchQuery = signal<string>('');
 export const paletteOpen = signal<boolean>(false);
+export const mobileSheetOpen = signal<boolean>(false);
 export const toast = signal<string | null>(null);
 
 export const selectedJob = computed<JobCard | null>(() => {
@@ -156,6 +157,7 @@ export async function setAction(
     if (selectedId.value === id) {
       const fallback = remaining[targetIdx] ?? remaining[targetIdx - 1] ?? null;
       selectedId.value = fallback?.id ?? null;
+      mobileSheetOpen.value = false;
     }
     if (remaining.length === 0 && windowFilter.value === '24h') {
       emptyMessage.value = 'Sem novidades relevantes nas últimas 24h';

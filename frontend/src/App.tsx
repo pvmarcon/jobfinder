@@ -3,26 +3,26 @@ import { CommandPalette } from './components/CommandPalette';
 import { DetailPane } from './components/DetailPane';
 import { EmptyState } from './components/EmptyState';
 import { JobCard } from './components/JobCard';
+import { MobileHeader } from './components/MobileHeader';
+import { MobileSheet } from './components/MobileSheet';
+import { SidebarNav } from './components/SidebarNav';
+import { formatFilterSummary } from './lib/format';
 import { handleGlobalKeyDown } from './lib/shortcuts';
-import { initTheme, theme, toggleTheme } from './state/filters';
+import { initTheme } from './state/filters';
 import {
   channels,
-  copyFullDigest,
   emptyMessage,
   error,
   jobs,
   levelFilter,
   loadFeed,
   loading,
-  paletteOpen,
+  mobileSheetOpen,
   resetFilters,
   scopeFilter,
   searchQuery,
   selectedId,
   selectedJob,
-  setLevelFilter,
-  setScopeFilter,
-  setSearchQuery,
   setWindowFilter,
   toast,
   windowFilter,
@@ -33,7 +33,15 @@ export function App() {
     initTheme();
     void loadFeed();
     window.addEventListener('keydown', handleGlobalKeyDown);
-    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onMqChange = (e: MediaQueryListEvent) => {
+      if (e.matches) mobileSheetOpen.value = false;
+    };
+    mq.addEventListener('change', onMqChange);
+    return () => {
+      window.removeEventListener('keydown', handleGlobalKeyDown);
+      mq.removeEventListener('change', onMqChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -53,134 +61,49 @@ export function App() {
     levelFilter.value !== 'all' ||
     searchQuery.value.trim() !== '';
 
+  const handleSelectJob = (id: string) => {
+    selectedId.value = id;
+    if (window.innerWidth < 1024) {
+      mobileSheetOpen.value = true;
+    }
+  };
+
+  const filterSummary = formatFilterSummary(
+    windowFilter.value,
+    scopeFilter.value,
+    levelFilter.value,
+  );
+
   return (
     <div class="shell">
-      <header class="topbar">
-        <div class="brand">
-          <h1>JobFinder</h1>
-          <span class="mono brand-subtitle">estágio • ti</span>
-          {!isLoading && <span class="count-pill mono">{activeJobs.length}</span>}
-        </div>
-        <div class="topbar-actions">
-          <button
-            type="button"
-            class="pill-btn"
-            onClick={() => (paletteOpen.value = true)}
-            aria-label="Abrir busca e comandos"
-          >
-            <span class="hide-sm">Buscar</span>
-            <kbd class="kbd-inline">⌘K</kbd>
-          </button>
-          <button type="button" class="pill-btn" onClick={() => void copyFullDigest()}>
-            Digest
-          </button>
-          <button
-            type="button"
-            class="pill-btn"
-            onClick={toggleTheme}
-            aria-label="Alternar tema"
-          >
-            {theme.value === 'dark' ? 'Light' : 'Dark'}
-          </button>
-        </div>
-      </header>
-
-      <nav class="filters" aria-label="Filtros de vagas">
-        <button
-          type="button"
-          class="pill-btn"
-          aria-pressed={windowFilter.value === '24h'}
-          onClick={() => setWindowFilter('24h')}
-        >
-          Últimas 24h
-        </button>
-        <button
-          type="button"
-          class="pill-btn"
-          aria-pressed={windowFilter.value === '7d'}
-          onClick={() => setWindowFilter('7d')}
-        >
-          Últimos 7 dias
-        </button>
-        <span class="filter-sep" aria-hidden="true" />
-        <button
-          type="button"
-          class="pill-btn"
-          aria-pressed={scopeFilter.value === 'all'}
-          onClick={() => setScopeFilter('all')}
-        >
-          Todas
-        </button>
-        <button
-          type="button"
-          class="pill-btn"
-          aria-pressed={scopeFilter.value === 'remote_br'}
-          onClick={() => setScopeFilter('remote_br')}
-        >
-          Remoto BR
-        </button>
-        <button
-          type="button"
-          class="pill-btn"
-          aria-pressed={scopeFilter.value === 'marilia_region'}
-          onClick={() => setScopeFilter('marilia_region')}
-        >
-          Marília &amp; Região
-        </button>
-        <span class="filter-sep" aria-hidden="true" />
-        <button
-          type="button"
-          class="pill-btn"
-          aria-pressed={levelFilter.value === 'all'}
-          onClick={() => setLevelFilter('all')}
-        >
-          Todos níveis
-        </button>
-        <button
-          type="button"
-          class="pill-btn"
-          aria-pressed={levelFilter.value === 'ALTO'}
-          onClick={() => setLevelFilter('ALTO')}
-        >
-          ALTO
-        </button>
-        <button
-          type="button"
-          class="pill-btn"
-          aria-pressed={levelFilter.value === 'MEDIO'}
-          onClick={() => setLevelFilter('MEDIO')}
-        >
-          MÉDIO
-        </button>
-        <button
-          type="button"
-          class="pill-btn"
-          aria-pressed={levelFilter.value === 'BAIXO'}
-          onClick={() => setLevelFilter('BAIXO')}
-        >
-          BAIXO
-        </button>
-        {searchQuery.value.trim() && (
-          <button
-            type="button"
-            class="pill-btn"
-            onClick={() => setSearchQuery('')}
-          >
-            Busca: &ldquo;{searchQuery.value.trim()}&rdquo; ×
-          </button>
-        )}
-      </nav>
+      <MobileHeader jobCount={activeJobs.length} loading={isLoading} />
 
       <main class="workspace">
+        <SidebarNav jobCount={activeJobs.length} loading={isLoading} />
+
         <section class="feed-col" aria-label="Lista de vagas">
+          <div class="feed-header">
+            <span class="feed-summary">{filterSummary}</span>
+            <span class="mono feed-count">
+              {isLoading
+                ? 'Atualizando...'
+                : `${activeJobs.length} ${activeJobs.length === 1 ? 'vaga' : 'vagas'}`}
+            </span>
+          </div>
+
           {errText && (
             <div class="error-box" role="alert">
               <span class="mono">{errText}</span>
-              <button type="button" class="pill-btn" onClick={() => void loadFeed()}>
+              <button
+                type="button"
+                class="pill-btn"
+                onClick={() => void loadFeed()}
+              >
                 Tentar novamente
               </button>
             </div>
           )}
+
           {isLoading && activeJobs.length === 0 ? (
             <div class="skeleton-list" aria-busy="true" aria-label="Carregando">
               {[0, 1, 2, 3].map((idx) => (
@@ -203,15 +126,21 @@ export function App() {
                   key={job.id}
                   job={job}
                   selected={activeJob?.id === job.id}
-                  onSelect={(id) => (selectedId.value = id)}
+                  onSelect={handleSelectJob}
                 />
               ))}
             </div>
           )}
         </section>
+
         <DetailPane job={activeJob} />
       </main>
 
+      <MobileSheet
+        job={activeJob}
+        open={mobileSheetOpen.value}
+        onClose={() => (mobileSheetOpen.value = false)}
+      />
       <CommandPalette />
       {toast.value && (
         <div class="toast mono" role="status" aria-live="polite">
