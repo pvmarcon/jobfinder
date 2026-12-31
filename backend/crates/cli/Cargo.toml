@@ -1,0 +1,23 @@
+[package]
+name = "cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "jobfinder"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+api = { path = "../api" }
+chrono.workspace = true
+clap.workspace = true
+connectors = { path = "../connectors" }
+domain = { path = "../domain" }
+futures.workspace = true
+matcher = { path = "../matcher" }
+storage = { path = "../storage" }
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
