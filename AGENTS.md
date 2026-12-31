@@ -19,6 +19,10 @@ Window: published in the **last 7 days**, prioritizing the **last 24 hours**.
    - `Link: URL direta limpa | Fonte | Prazo (se houver)`
    - Empty 24h state: `"Sem novidades relevantes nas últimas 24h"` + at most 2 updated channels.
 5. **Clean URLs & Idempotency:** Strip `utm_*` and tracking query params. Deduplicate by `(source_id, external_id)` and normalized `raw_hash` (`xxhash`).
+6. **Upgrade Continuity & Backward Compatibility:** Installing a newer version on top of an existing installation MUST NEVER break user data or config.
+   - Database migrations in `migrations/` are strictly additive and forward-only (`IF NOT EXISTS`, never drop `user_actions` or `negative_rules`), applied automatically on startup via `storage::run_migrations`.
+   - Contracts (`contracts/profile.toml`, `contracts/sources.toml`) and API payloads must preserve backward compatibility using `#[serde(default)]` for any new optional fields.
+   - Frontend `localStorage` keys must be versioned and fail-safe on schema changes.
 
 ## Agent-First Codebase Conventions
 - **File size target:** keep source files focused and under ~250 lines. Split by single responsibility.

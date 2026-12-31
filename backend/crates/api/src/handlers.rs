@@ -14,6 +14,8 @@ use uuid::Uuid;
 #[derive(Debug, Serialize)]
 pub struct HealthResponse {
     pub status: &'static str,
+    pub app_version: &'static str,
+    pub api_version: &'static str,
     pub mode: &'static str,
     pub storage: &'static str,
 }
@@ -43,6 +45,8 @@ pub struct ActionPayload {
 pub async fn health(State(state): State<AppState>) -> Json<HealthResponse> {
     Json(HealthResponse {
         status: "ok",
+        app_version: env!("CARGO_PKG_VERSION"),
+        api_version: "v1",
         mode: "deterministic",
         storage: if state.pool.is_some() {
             "postgres"

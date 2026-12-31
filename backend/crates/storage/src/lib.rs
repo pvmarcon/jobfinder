@@ -23,7 +23,17 @@ pub async fn connect_pool(database_url: &str) -> Result<PgPool, StorageError> {
         .max_connections(5)
         .connect(database_url)
         .await?;
+    run_migrations(&pool).await?;
     Ok(pool)
+}
+
+/// Applies embedded forward-only SQL migrations idempotently on startup so upgrades never break.
+pub async fn run_migrations(pool: &PgPool) -> Result<(), StorageError> {
+    sqlx::migrate!("../../../migrations")
+        .run(pool)
+        .await
+        .map_err(|e| StorageError::Db(sqlx::Error::Migrate(Box::new(e))))?;
+    Ok(())
 }
 
 pub async fn health_check(pool: &PgPool) -> Result<(), StorageError> {
