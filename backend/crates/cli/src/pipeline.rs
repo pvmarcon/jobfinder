@@ -170,8 +170,50 @@ pub async fn build_api_state(root: &Path, use_fixtures: bool) -> Result<api::App
 
     let profile = ProfileConfig::load_from_path(root.join("contracts/profile.toml"))?;
     let registry = SourcesRegistry::load_from_path(root.join("contracts/sources.toml"))?;
-    let raw_jobs = collect_jobs(root, &registry, use_fixtures).await?;
     let now = Utc::now();
+
+    let channels: Vec<ChannelStatus> = registry
+        .enabled_sources()
+        .map(|s| ChannelStatus {
+            name: s.name.clone(),
+            public_url: s.public_url.clone(),
+            last_success_at: Some(now),
+        })
+        .collect();
+
+    if use_fixtures {
+        let raw_jobs = collect_jobs(root, &registry, true).await?;
+        let cards = evaluate_to_cards(raw_jobs, &profile, now);
+        return Ok(api::AppState::in_memory(cards, channels));
+    }
+
+    let state = api::AppState::in_memory(Vec::new(), channels);
+    let bg_state = state.clone();
+    let root_buf = root.to_path_buf();
+    tokio::spawn(async move {
+        match collect_jobs(&root_buf, &registry, false).await {
+            Ok(raw_jobs) => {
+                let cards = evaluate_to_cards(raw_jobs, &profile, Utc::now());
+                let count = cards.len();
+                if let Ok(mut guard) = bg_state.memory_jobs.write() {
+                    *guard = cards;
+                }
+                tracing::info!("Background live ingest loaded {count} matched internship cards");
+            }
+            Err(err) => {
+                tracing::warn!("Background live ingest failed: {err}");
+            }
+        }
+    });
+
+    Ok(state)
+}
+
+fn evaluate_to_cards(
+    raw_jobs: Vec<RawJob>,
+    profile: &ProfileConfig,
+    now: chrono::DateTime<Utc>,
+) -> Vec<JobCard> {
     let mut seen_hashes = HashSet::new();
     let mut cards = Vec::new();
 
@@ -180,7 +222,7 @@ pub async fn build_api_state(root: &Path, use_fixtures: bool) -> Result<api::App
         if !seen_hashes.insert(hash) {
             continue;
         }
-        if let MatchDecision::Accepted(eval) = evaluate_job(&raw, &profile, now) {
+        if let MatchDecision::Accepted(eval) = evaluate_job(&raw, profile, now) {
             cards.push(JobCard {
                 id: Uuid::new_v4(),
                 title: raw.title,
@@ -204,17 +246,7 @@ pub async fn build_api_state(root: &Path, use_fixtures: bool) -> Result<api::App
         }
     }
     cards.sort_by_key(|a| std::cmp::Reverse(a.fit_score));
-
-    let channels: Vec<ChannelStatus> = registry
-        .enabled_sources()
-        .map(|s| ChannelStatus {
-            name: s.name.clone(),
-            public_url: s.public_url.clone(),
-            last_success_at: Some(now),
-        })
-        .collect();
-
-    Ok(api::AppState::in_memory(cards, channels))
+    cards
 }
 
 async fn collect_jobs(

@@ -6,25 +6,43 @@ use axum::{
     routing::{get, post},
 };
 use std::net::SocketAddr;
+use std::path::PathBuf;
 use tower_http::cors::CorsLayer;
+use tower_http::services::{ServeDir, ServeFile};
 
 pub use state::AppState;
 
 pub fn build_router(state: AppState) -> Router {
-    Router::new()
+    build_router_with_static(state, None)
+}
+
+pub fn build_router_with_static(state: AppState, static_dir: Option<PathBuf>) -> Router {
+    let router = Router::new()
         .route("/health", get(handlers::health))
         .route("/api/jobs", get(handlers::get_jobs))
         .route("/api/digest", get(handlers::get_digest))
         .route("/api/sources/status", get(handlers::get_sources_status))
         .route("/api/jobs/{id}/action", post(handlers::post_job_action))
         .with_state(state)
-        .layer(CorsLayer::permissive())
+        .layer(CorsLayer::permissive());
+
+    if let Some(dir) = static_dir.filter(|p| p.is_dir()) {
+        let index = dir.join("index.html");
+        let service = ServeDir::new(dir).fallback(ServeFile::new(index));
+        router.fallback_service(service)
+    } else {
+        router
+    }
 }
 
-pub async fn serve(addr: SocketAddr, state: AppState) -> std::io::Result<()> {
+pub async fn serve(
+    addr: SocketAddr,
+    state: AppState,
+    static_dir: Option<PathBuf>,
+) -> std::io::Result<()> {
     let listener = tokio::net::TcpListener::bind(addr).await?;
     tracing::info!("JobFinder API listening on http://{addr}");
-    axum::serve(listener, build_router(state)).await
+    axum::serve(listener, build_router_with_static(state, static_dir)).await
 }
 
 #[cfg(test)]

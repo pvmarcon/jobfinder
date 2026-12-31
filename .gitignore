@@ -4,6 +4,7 @@
 
 # Rust
 /backend/target/
+/jobfinder
 **/*.rs.bk
 
 # Frontend

@@ -2,7 +2,7 @@ mod pipeline;
 
 use anyhow::Result;
 use clap::{Parser, Subcommand};
-use std::net::SocketAddr;
+use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::path::PathBuf;
 use tracing_subscriber::EnvFilter;
 
@@ -30,14 +30,37 @@ enum Command {
         #[arg(long)]
         fixtures: bool,
     },
-    /// Start the Axum HTTP API server
+    /// Start the Axum HTTP API server (reads $PORT if --addr is omitted)
     Serve {
-        #[arg(long, default_value = "127.0.0.1:8080")]
-        addr: SocketAddr,
+        #[arg(long)]
+        addr: Option<SocketAddr>,
         /// Seed API in-memory state from offline fixtures (useful without PostgreSQL)
         #[arg(long)]
         fixtures: bool,
+        /// Optional static frontend directory (defaults to ./frontend/dist if present)
+        #[arg(long)]
+        static_dir: Option<PathBuf>,
     },
+}
+
+fn resolve_workspace_root() -> PathBuf {
+    if let Ok(cwd) = std::env::current_dir()
+        && cwd.join("contracts/profile.toml").exists()
+    {
+        return cwd;
+    }
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..")
+}
+
+fn resolve_bind_addr(explicit: Option<SocketAddr>) -> SocketAddr {
+    if let Some(addr) = explicit {
+        return addr;
+    }
+    let port: u16 = std::env::var("PORT")
+        .ok()
+        .and_then(|p| p.parse().ok())
+        .unwrap_or(8080);
+    SocketAddr::new(IpAddr::V4(Ipv4Addr::UNSPECIFIED), port)
 }
 
 #[tokio::main]
@@ -47,7 +70,7 @@ async fn main() -> Result<()> {
         .init();
 
     let cli = Cli::parse();
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..");
+    let root = resolve_workspace_root();
 
     match cli.command {
         Command::Ingest { fixtures } => {
@@ -56,9 +79,18 @@ async fn main() -> Result<()> {
         Command::Digest { hours, fixtures } => {
             pipeline::run_digest(&root, hours, fixtures).await?;
         }
-        Command::Serve { addr, fixtures } => {
+        Command::Serve {
+            addr,
+            fixtures,
+            static_dir,
+        } => {
+            let bind_addr = resolve_bind_addr(addr);
+            let static_path = static_dir.or_else(|| {
+                let candidate = root.join("frontend/dist");
+                candidate.is_dir().then_some(candidate)
+            });
             let state = pipeline::build_api_state(&root, fixtures).await?;
-            api::serve(addr, state).await?;
+            api::serve(bind_addr, state, static_path).await?;
         }
     }
 
