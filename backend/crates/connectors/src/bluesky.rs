@@ -67,15 +67,8 @@ pub fn parse_search_response(
     for post in parsed.posts {
         let direct_url = extract_first_url(&post.record.text)
             .unwrap_or_else(|| at_uri_to_web_url(&post.author.handle, &post.uri));
-        let title = post
-            .record
-            .text
-            .lines()
-            .next()
-            .unwrap_or("Vaga Estágio TI")
-            .chars()
-            .take(90)
-            .collect::<String>();
+        let first_line = post.record.text.lines().next().unwrap_or("Vaga Estágio TI");
+        let title = truncate_word_boundary(first_line, 84);
         let company = post
             .author
             .display_name
@@ -117,6 +110,20 @@ fn extract_first_url(text: &str) -> Option<String> {
 fn at_uri_to_web_url(handle: &str, uri: &str) -> String {
     let rkey = uri.rsplit('/').next().unwrap_or_default();
     format!("https://bsky.app/profile/{handle}/post/{rkey}")
+}
+
+fn truncate_word_boundary(input: &str, max_chars: usize) -> String {
+    let trimmed = input.trim();
+    if trimmed.chars().count() <= max_chars {
+        return trimmed.to_string();
+    }
+    let slice: String = trimmed.chars().take(max_chars).collect();
+    if let Some((head, _)) = slice.rsplit_once(' ')
+        && !head.trim().is_empty()
+    {
+        return format!("{}…", head.trim_end_matches(['.', ',', '!', ';', ':']));
+    }
+    format!("{slice}…")
 }
 
 #[cfg(test)]

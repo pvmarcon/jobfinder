@@ -50,6 +50,18 @@
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface);
   color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  .brand-subtitle,
+  .hide-sm {
+    display: none;
+  }
+
+  .topbar-actions .pill-btn {
+    padding: 0 10px;
+  }
 }
 
 .pill-btn {

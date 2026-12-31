@@ -58,7 +58,7 @@ export function App() {
       <header class="topbar">
         <div class="brand">
           <h1>JobFinder</h1>
-          <span class="mono">estágio • ti</span>
+          <span class="mono brand-subtitle">estágio • ti</span>
           {!isLoading && <span class="count-pill mono">{activeJobs.length}</span>}
         </div>
         <div class="topbar-actions">
@@ -68,7 +68,7 @@ export function App() {
             onClick={() => (paletteOpen.value = true)}
             aria-label="Abrir busca e comandos"
           >
-            <span>Buscar</span>
+            <span class="hide-sm">Buscar</span>
             <kbd class="kbd-inline">⌘K</kbd>
           </button>
           <button type="button" class="pill-btn" onClick={() => void copyFullDigest()}>
