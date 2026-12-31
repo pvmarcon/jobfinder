@@ -1,0 +1,12 @@
+[package]
+name = "matcher"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+chrono.workspace = true
+domain = { path = "../domain" }
+regex.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+toml.workspace = true
