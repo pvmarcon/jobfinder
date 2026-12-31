@@ -168,3 +168,32 @@ public_url = "https://www.marilia.sp.gov.br"
 region_hint = "Marília-SP"
 enabled = true
 poll_interval_minutes = 720
+
+# --- Public ATS Boards (Greenhouse / Lever / Workable) ---
+
+[[sources]]
+slug = "ats-greenhouse-sample"
+name = "Sample Greenhouse Board"
+category = "ats_greenhouse"
+url = "https://boards.greenhouse.io/example-br"
+public_url = "https://boards.greenhouse.io/example-br"
+enabled = false
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "ats-lever-sample"
+name = "Sample Lever Board"
+category = "ats_lever"
+url = "https://jobs.lever.co/example-br"
+public_url = "https://jobs.lever.co/example-br"
+enabled = false
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "ats-workable-sample"
+name = "Sample Workable Board"
+category = "ats_workable"
+url = "https://apply.workable.com/example-br"
+public_url = "https://apply.workable.com/example-br"
+enabled = false
+poll_interval_minutes = 360

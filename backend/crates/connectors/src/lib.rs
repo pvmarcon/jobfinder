@@ -1,7 +1,11 @@
+pub mod aggregator;
 pub mod asserti;
 pub mod bluesky;
 pub mod github;
+pub mod greenhouse;
 pub mod gupy;
+pub mod lever;
+pub mod workable;
 
 use domain::RawJob;
 use reqwest::Client;
@@ -76,7 +80,12 @@ pub async fn fetch_source(
         "github_issues" => github::fetch(client, spec, opts.github_token.as_deref()).await,
         "asserti" => asserti::fetch(client, spec).await,
         "social" => bluesky::fetch(client, spec).await,
+        "ats_greenhouse" => greenhouse::fetch(client, spec).await,
+        "ats_lever" => lever::fetch(client, spec).await,
+        "ats_workable" => workable::fetch(client, spec).await,
+        "aggregator" => aggregator::fetch(client, spec).await,
         "regional_company" if spec.url.contains(".gupy.io") => gupy::fetch(client, spec).await,
+        "regional_company" => aggregator::fetch(client, spec).await,
         _ => Ok(Vec::new()),
     }
 }
@@ -98,6 +107,19 @@ mod tests {
                 .sources
                 .iter()
                 .any(|s| s.slug == "github-backend-br")
+        );
+        assert!(
+            registry
+                .sources
+                .iter()
+                .any(|s| s.category == "ats_greenhouse")
+        );
+        assert!(registry.sources.iter().any(|s| s.category == "ats_lever"));
+        assert!(
+            registry
+                .sources
+                .iter()
+                .any(|s| s.category == "ats_workable")
         );
     }
 }
