@@ -1,0 +1,150 @@
+# Declarative Candidate Profile & Deterministic Matching Contract
+# Single source of truth consumed by `crates/matcher`.
+
+[candidate]
+name = "Pedro Marcon"
+course = "ADS - UNIMAR"
+graduation_start_year = 2026
+graduation_end_year = 2028
+min_accepted_graduation_year = 2027
+secondary_education = "Técnico em Eletricista de Manutenção (SENAI)"
+
+[window]
+max_age_days = 7
+priority_hours = 24
+
+[location]
+accept_remote_brazil = true
+regional_state = "SP"
+regional_cities = [
+  "marília",
+  "marilia",
+  "oriente",
+  "vera cruz",
+  "garça",
+  "garca",
+  "pompeia",
+  "pompéia",
+  "bauru",
+]
+
+[filters]
+# At least one positive internship/entry signal is required
+include_level_keywords = [
+  "estágio",
+  "estagio",
+  "estagiário",
+  "estagiario",
+  "estagiária",
+  "estagiaria",
+  "intern",
+  "internship",
+  "trainee",
+  "aprendiz de ti",
+  "jovem aprendiz ti",
+]
+
+# Any match in title or strict seniority requirement disqualifies the job
+exclude_seniority_keywords = [
+  "sênior",
+  "senior",
+  "sr.",
+  " sr ",
+  "pleno",
+  "mid-level",
+  "especialista",
+  "specialist",
+  "staff",
+  "principal",
+  "tech lead",
+  "coordenador",
+  "gerente",
+  "head de",
+  "arquiteto sênior",
+]
+
+# Priority IT areas
+priority_areas = [
+  "dev",
+  "infra_devops",
+  "support",
+  "data_ai",
+  "other_it",
+]
+
+[thresholds]
+high_min_score = 65
+medium_min_score = 35
+
+# Weighted deterministic skill signals (case-insensitive boundary matching)
+[[skills]]
+name = "Python"
+aliases = ["python", "fastapi", "django", "flask"]
+weight = 14
+area = "dev"
+
+[[skills]]
+name = "Java / Spring"
+aliases = ["java", "spring boot", "spring"]
+weight = 14
+area = "dev"
+
+[[skills]]
+name = "TypeScript / React"
+aliases = ["typescript", "react", "preact", "javascript", "node.js", "nodejs"]
+weight = 12
+area = "dev"
+
+[[skills]]
+name = "SQL / Postgres / MySQL"
+aliases = ["postgresql", "postgres", "mysql", "sql", "banco de dados"]
+weight = 12
+area = "dev"
+
+[[skills]]
+name = "Docker"
+aliases = ["docker", "container", "containers", "docker compose"]
+weight = 10
+area = "infra_devops"
+
+[[skills]]
+name = "Linux"
+aliases = ["linux", "ubuntu", "shell script", "bash"]
+weight = 10
+area = "infra_devops"
+
+[[skills]]
+name = "Git"
+aliases = ["git", "github", "gitlab"]
+weight = 6
+area = "dev"
+
+[[skills]]
+name = "Redis / RabbitMQ"
+aliases = ["redis", "rabbitmq", "mensageria", "fila"]
+weight = 8
+area = "dev"
+
+[[skills]]
+name = "Grafana / Observabilidade"
+aliases = ["grafana", "prometheus", "observabilidade", "monitoramento", "sre", "devops"]
+weight = 8
+area = "infra_devops"
+
+[[skills]]
+name = "Azure / IA / Dados"
+aliases = ["azure", "ai-900", "inteligência artificial", "dados", "data", "power bi", "etl"]
+weight = 9
+area = "data_ai"
+
+[[skills]]
+name = "Suporte / Infra / Redes"
+aliases = ["suporte técnico", "suporte tecnico", "help desk", "helpdesk", "service desk", "redes", "infraestrutura", "hardware", "manutenção"]
+weight = 9
+area = "support"
+
+[bonuses]
+regional_marilia_bonus = 12
+unimar_or_ads_bonus = 8
+certification_bonus = 6
+senai_industrial_bonus = 6

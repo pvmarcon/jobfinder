@@ -1,0 +1,170 @@
+# Declarative Job Sources Registry
+# Consumed by `crates/connectors`. Add new sources here without modifying core logic.
+
+[[sources]]
+slug = "github-backend-br"
+name = "GitHub backend-br/vagas"
+category = "github_issues"
+url = "https://api.github.com/repos/backend-br/vagas/issues"
+public_url = "https://github.com/backend-br/vagas/issues"
+enabled = true
+poll_interval_minutes = 120
+
+[[sources]]
+slug = "github-vagas-junior-estagio"
+name = "GitHub vagas-junior-estagio"
+category = "github_issues"
+url = "https://api.github.com/repos/alinebastos/vagas-junior-estagio/issues"
+public_url = "https://github.com/alinebastos/vagas-junior-estagio/issues"
+enabled = true
+poll_interval_minutes = 120
+
+[[sources]]
+slug = "github-qa-brasil"
+name = "GitHub qa-brasil/vagas"
+category = "github_issues"
+url = "https://api.github.com/repos/qa-brasil/vagas/issues"
+public_url = "https://github.com/qa-brasil/vagas/issues"
+enabled = true
+poll_interval_minutes = 180
+
+[[sources]]
+slug = "github-frontendbr"
+name = "GitHub frontendbr/vagas"
+category = "github_issues"
+url = "https://api.github.com/repos/frontendbr/vagas/issues"
+public_url = "https://github.com/frontendbr/vagas/issues"
+enabled = true
+poll_interval_minutes = 180
+
+[[sources]]
+slug = "asserti-mural"
+name = "Mural ASSERTI"
+category = "asserti"
+url = "https://asserti.org.br/wp-json/wp/v2/posts?per_page=30"
+public_url = "https://asserti.org.br/category/vagas/"
+enabled = true
+poll_interval_minutes = 240
+
+[[sources]]
+slug = "remotar"
+name = "Remotar"
+category = "aggregator"
+url = "https://remotar.com.br/jobs"
+public_url = "https://remotar.com.br"
+enabled = true
+poll_interval_minutes = 240
+
+[[sources]]
+slug = "guiadeti"
+name = "Guia de TI"
+category = "aggregator"
+url = "https://guiadeti.com.br/vagas/"
+public_url = "https://guiadeti.com.br/vagas/"
+enabled = true
+poll_interval_minutes = 240
+
+[[sources]]
+slug = "devvagas"
+name = "DevVagas"
+category = "aggregator"
+url = "https://devvagas.com.br"
+public_url = "https://devvagas.com.br"
+enabled = true
+poll_interval_minutes = 240
+
+[[sources]]
+slug = "bluesky-estagio-ti"
+name = "Bluesky (estágio TI)"
+category = "social"
+url = "https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts"
+public_url = "https://bsky.app/search?q=estagio+ti"
+enabled = true
+poll_interval_minutes = 240
+queries = [
+  "vaga estagio ti remoto",
+  "estagio desenvolvimento remoto",
+  "estagio ti marilia",
+]
+
+# --- Marília & Region Companies Radar ---
+
+[[sources]]
+slug = "regional-tray-lwsa"
+name = "Tray / LWSA (Marília)"
+category = "regional_company"
+url = "https://lwsa.gupy.io"
+public_url = "https://lwsa.gupy.io"
+region_hint = "Marília-SP"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "regional-dsin"
+name = "DSIN (Marília)"
+category = "regional_company"
+url = "https://dsin.gupy.io"
+public_url = "https://dsin.gupy.io"
+region_hint = "Marília-SP"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "regional-sti3"
+name = "STi3 (Marília)"
+category = "regional_company"
+url = "https://sti3.com.br/trabalhe-conosco"
+public_url = "https://sti3.com.br/trabalhe-conosco"
+region_hint = "Marília-SP"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "regional-persys"
+name = "Persys (Marília)"
+category = "regional_company"
+url = "https://persys.com.br"
+public_url = "https://persys.com.br"
+region_hint = "Marília-SP"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "regional-jacto"
+name = "Jacto (Pompeia)"
+category = "regional_company"
+url = "https://jacto.gupy.io"
+public_url = "https://jacto.gupy.io"
+region_hint = "Pompeia-SP"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "regional-marilan"
+name = "Marilan (Marília)"
+category = "regional_company"
+url = "https://marilan.gupy.io"
+public_url = "https://marilan.gupy.io"
+region_hint = "Marília-SP"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "regional-paschoalotto"
+name = "Paschoalotto (Bauru/Marília)"
+category = "regional_company"
+url = "https://paschoalotto.gupy.io"
+public_url = "https://paschoalotto.gupy.io"
+region_hint = "Bauru-SP"
+enabled = true
+poll_interval_minutes = 360
+
+[[sources]]
+slug = "regional-prefeitura-marilia"
+name = "Prefeitura de Marília"
+category = "regional_company"
+url = "https://www.marilia.sp.gov.br"
+public_url = "https://www.marilia.sp.gov.br"
+region_hint = "Marília-SP"
+enabled = true
+poll_interval_minutes = 720
