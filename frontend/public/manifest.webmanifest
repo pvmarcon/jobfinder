@@ -1,0 +1,9 @@
+{
+  "name": "JobFinder — Estágios TI",
+  "short_name": "JobFinder",
+  "description": "Radar mobile-first de vagas de estágio em TI (Remoto BR e Marília-SP/região).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0C",
+  "theme_color": "#0A0A0C"
+}
